@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La pregunta... 🥹💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe6f2, #fff0e6);
+      color: #444;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2em;
+      animation: float 10s infinite linear;
+      opacity: 0.5;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(120vh) rotate(0deg); }
+      100% { transform: translateY(-50vh) rotate(720deg); }
+    }
+
+    .container {
+      max-width: 900px;
+      padding: 40px 40px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 25px;
+      box-shadow: 0 15px 50px rgba(255,105,180,0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin: 0 0 20px;
+      color: #ff4081;
+    }
+
+    .flowers {
+      font-size: 5em;
+      margin: 15px 0;
+    }
+
+    .intro {
+      font-size: 1em;
+      margin: 40px 24px 40px;
+      line-height: 1.5;
+    }
+
+    .question {
+      font-size: 2.4em;
+      margin: 30px 0 50px;
+      color: #c2185b;
+      padding-bottom: 10px;
+    }
+
+    .aclaracion{
+        font-size: 0.7em;
+        color: #3b3939;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    button {
+      font-size: 1.6em;
+      padding: 16px 50px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yes {
+      background: #ff4081;
+      color: white;
+      box-shadow: 0 6px 20px rgba(255,64,129,0.4);
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: #e0e0e0;
+      color: #555;
+      position: relative;
+      min-width: 180px;
+    }
+
+    .back {
+      margin-top: 60px;
+      font-size: 1.1em;
+      color: #777;
+    }
+
+    .back a {
+      color: #ff4081;
+      text-decoration: none;
+    }
+    .gif-between {
+    text-align: center;
+    margin: 40px 0;
+    padding: 15px 0;
+    }
+
+    .gif-between img {
+        max-width: 100%;
+        max-height: 300px; /* ajusta según quieras */
+        height: auto;
+        border-radius: 20px;
+       
+        transition: transform 0.4s ease;
+    }
+
+    .gif-between img:hover {
+        transform: scale(1.05);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <div class="flowers">🌷🌻🌸</div>
+    <h1>Ani, mi amor</h1>
+
+    <p class="intro">Y bueeno jsjs, llego la pregunta, como te dije antes y te lo digo denuevo ahora, te amo,eres lo mejor que me ha pasado y eres la persona con la que quiero pasar el resto de mis dias y, aunque sea temporal hasta que nos juntemos, pues...</p>
+
+    <p class="question">¿Me darias el lujo y el honor de ser tu novio? 🥹💍</p>
+    <div class="gif-between">
+          <img src="https://media.giphy.com/media/fngeQvy995JpJhoMgz/giphy.gif" alt="Corazón latiendo" />
+    </div>
+    <p class="aclaracion">(o almenos hasta que te lo pida devuelta en personita jeje)</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="alert('¡SÍIIII! ❤️ Ya somos novios oficiales, te amo demasiado 🥰')">SÍ, obvio que sí 💖</button>
+      
+      <button id="noButton" class="no" onclick="moveNoButton()">No...</button>
+    </div>
+
+    <div class="back"><a href="index.html">Volver a leer la cartita</a></div>
+  </div>
+
+  <script>
+  // Corazones flotando detrás (sin cambios)
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = ['💗', '💖', '🩷', '❤️', '💘'][Math.floor(Math.random() * 5)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 6 + 8) + 's';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    document.getElementById('hearts').appendChild(heart);
+    setTimeout(() => heart.remove(), 18000);
+  }
+  setInterval(createHeart, 800);
+
+  // Lógica del botón "No" travieso - versión segura
+  const noPhrases = [
+    "No...",
+    "¿Eh? 😳",
+    "¿Por qué nooo? 😭",
+    "¿Me odias? 💔",
+    "Jsjsjs bromita te amo 🥺",
+    "¿Y lo que nos íbamos a casar? 😔",
+    "Troste... 😢",
+    "Dale al otro botón porfi 🥹",
+    "Última oportunidad... 👀",
+    "Ok ya me rindo... pero el Sí es mejor jeje ❤️"
+  ];
+
+  let clickCount = 0;
+  const noButton = document.getElementById('noButton');
+
+  function moveNoButton() {
+    clickCount++;
+
+    // Cambiar texto
+    if (clickCount < noPhrases.length) {
+      noButton.textContent = noPhrases[clickCount];
+    } else {
+      noButton.textContent = "Ya está... dale al Sí mejor ❤️";
+    }
+
+    // Calcular límites seguros para que no se salga de la pantalla
+    const buttonWidth = noButton.offsetWidth || 180;   // ancho aproximado si no se ha renderizado aún
+    const buttonHeight = noButton.offsetHeight || 60;
+
+    // Márgenes seguros: 80px desde cada borde
+    const safeMargin = 80;
+    const maxX = window.innerWidth - buttonWidth - safeMargin * 2;
+    const maxY = window.innerHeight - buttonHeight - safeMargin * 2;
+
+    // Posición aleatoria dentro del área segura
+    const randomX = safeMargin + Math.random() * maxX;
+    const randomY = safeMargin + Math.random() * maxY;
+
+    // Aplicar posición absoluta relativa al body
+    noButton.style.position = 'absolute';
+    noButton.style.left = randomX + 'px';
+    noButton.style.top = randomY + 'px';
+    noButton.style.transform = 'none';  // quitamos translate para evitar confusiones
+
+    // Opcional: hacer que el botón "Sí" se quede fijo en el centro si quieres más drama
+    // document.querySelector('.yes').style.position = 'relative';
+  }
+</script>
+</body>
+</html>
